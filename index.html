@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persona va Empatiya Xaritasi — E20</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-light: #dbeafe;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 50%, #e0f2fe 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 32px 16px 48px;
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .page-header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* Persona Card (Talab 1: #persona, h2, p "Maqsad: ...") */
+    #persona {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--primary);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+    }
+
+    .persona-info h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .persona-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .meta-tag {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    #persona p {
+      color: #1e293b;
+      font-size: 15px;
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    /* Empathy Map (Boshlang'ich CSS saqlangan va chiroyli qilingan) */
+    .map {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .map section {
+      background: #eef2ff;
+      padding: 20px 22px;
+      border-radius: 14px;
+      border: 1px solid #dbeafe;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .map section:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -6px rgba(15, 23, 42, 0.12);
+    }
+
+    .map section.says   { background: #eff6ff; border-top: 5px solid #2563eb; }
+    .map section.thinks { background: #f5f3ff; border-top: 5px solid #7c3aed; }
+    .map section.does   { background: #ecfdf5; border-top: 5px solid #059669; }
+    .map section.feels  { background: #fff7ed; border-top: 5px solid #ea580c; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .map h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .map ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .map li {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      color: #1e293b;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive design */
+    @media (max-width: 700px) {
+      #persona {
+        flex-direction: column;
+        text-align: center;
+      }
+      .persona-meta {
+        justify-content: center;
+      }
+      .map {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <span class="badge">E20 • UX Loyiha • Choraklik imtihon</span>
+      <h1>Persona va empatiya xaritasi</h1>
+      <p>Imtihonga tayyorlanayotgan 10-sinf o'quvchisining foydalanuvchi tahlili</p>
+    </header>
+
+    <!-- Persona -->
+    <div id="persona">
+      <div class="avatar">A</div>
+      <div class="persona-info">
+        <h2>Azizbek, 10-sinf o'quvchisi</h2>
+        <div class="persona-meta">
+          <span class="meta-tag">16 yosh</span>
+          <span class="meta-tag">Maktab o'quvchisi</span>
+          <span class="meta-tag">Imtihonga tayyorlanuvchi</span>
+        </div>
+        <p><strong>Maqsad:</strong> Imtihonga qisqa vaqt ichida tizimli va sifatli tayyorlanib, yuqori ball olish hamda keyingi bosqichga ishonch bilan o'tish.</p>
+      </div>
+    </div>
+
+    <!-- 4 ta kvadrant -->
+    <div class="map">
+      <section class="says">
+        <div class="section-head">
+          <div class="icon-box">💬</div>
+          <h3>Aytadi</h3>
+        </div>
+        <ul>
+          <li>"Mavzular juda ko'p, hammasini yodlashga ulgurmayapman."</li>
+          <li>"Kecha test ishlaganimda 3 ta oson savolda xato qilibman."</li>
+          <li>"Qaysi mavzudan boshlasam, tezroq natijaga erishaman?"</li>
+        </ul>
+      </section>
+
+      <section class="thinks">
+        <div class="section-head">
+          <div class="icon-box">💭</div>
+          <h3>O'ylaydi</h3>
+        </div>
+        <ul>
+          <li>Agar imtihon paytida asosiy formulalar esimdan chiqib qolsa nima bo'ladi?</li>
+          <li>Yaxshi tayyorlanib, ota-onam va ustozimning ishonchini oqlashim kerak.</li>
+          <li>Menga hamma mavzuni bitta joyda tushunarli qilib takrorlash usuli kerak.</li>
+        </ul>
+      </section>
+
+      <section class="does">
+        <div class="section-head">
+          <div class="icon-box">⚡</div>
+          <h3>Qiladi</h3>
+        </div>
+        <ul>
+          <li>Har kuni darsdan keyin 2 soat davomida test yechib mashq qiladi.</li>
+          <li>Qiyin mavzular bo'yicha konspekt yozib, qoidalarini qayta-qayta o'qiydi.</li>
+          <li>Tushunmagan savollarini o'qituvchidan va do'stlaridan so'rab oladi.</li>
+        </ul>
+      </section>
+
+      <section class="feels">
+        <div class="section-head">
+          <div class="icon-box">❤️</div>
+          <h3>His qiladi</h3>
+        </div>
+        <ul>
+          <li><strong>asabiy:</strong> imtihonga kam vaqt qoldi</li>
+          <li><strong>charchoq:</strong> har kuni kechgacha dars tayyorlayapti</li>
+          <li><strong>umidvor:</strong> ko'proq test ishlasa, natijasi yaxshilanishiga ishonadi</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="footer">
+      UX 2.2 • Persona va empatiya xaritasi (HTML &amp; CSS)
+    </footer>
+  </div>
+</body>
+</html>
